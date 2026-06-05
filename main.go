@@ -688,7 +688,9 @@ func main() {
 	protected.PUT("/transactions/:id", transactionHandler.UpdateTransaction)
 	protected.DELETE("/transactions/:id", transactionHandler.DeleteTransaction)
 	protected.GET("/stats", transactionHandler.GetStats)
-	protected.GET("/backup", handlers.BackupHandler(db))
+	// Full database backup contains every user's data and password hashes,
+	// so it must be restricted to administrators.
+	protected.GET("/backup", handlers.BackupHandler(db), middleware.RequireRole("admin"))
 
 	// Periodic cleanup
 	go func() {

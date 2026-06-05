@@ -129,10 +129,20 @@ func (r *TransactionRepository) List(userID, limit, offset int, filters map[stri
 	sortField := "created_at"
 	sortOrder := "DESC"
 	if field, ok := filters["sortField"].(string); ok && field != "" {
-		sortField = field
+		// Validate sort field against a whitelist to prevent SQL injection
+		validFields := map[string]bool{
+			"id": true, "type": true, "amount": true, "note": true,
+			"is_edited": true, "created_at": true, "updated_at": true,
+		}
+		if validFields[field] {
+			sortField = field
+		}
 	}
 	if order, ok := filters["sortOrder"].(string); ok && order != "" {
 		sortOrder = strings.ToUpper(order)
+		if sortOrder != "ASC" && sortOrder != "DESC" {
+			sortOrder = "DESC"
+		}
 	}
 
 	// Get transactions
