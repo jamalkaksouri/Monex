@@ -54,6 +54,10 @@ config.local.yaml
 secrets.yml
 secrets.yaml
 
+# Secret/key material (never commit real secrets)
+key.txt
+frontend/key.txt
+
 # ============== Frontend (React) ==============
 # dependencies
 frontend/node_modules

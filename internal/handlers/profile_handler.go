@@ -112,9 +112,9 @@ func (h *ProfileHandler) ChangePassword(c echo.Context) error {
 	}
 
 	// Verify old password (already implemented)
-    if !user.CheckPassword(req.OldPassword) {
-        return echo.NewHTTPError(http.StatusUnauthorized, "رمز عبور فعلی صحیح نیست")
-    }
+	if !user.CheckPassword(req.OldPassword) {
+		return echo.NewHTTPError(http.StatusUnauthorized, "رمز عبور فعلی صحیح نیست")
+	}
 
 	// Set new password
 	if err := user.SetPassword(req.NewPassword, h.config.BcryptCost); err != nil {

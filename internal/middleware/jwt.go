@@ -27,10 +27,6 @@ type JWTManager struct {
 	blacklistRepo *repository.TokenBlacklistRepository
 }
 
-func (jm *JWTManager) ParseToken(token string) (any, any) {
-	panic("unimplemented")
-}
-
 func NewJWTManager(
 	cfg *config.JWTConfig,
 	blacklistRepo *repository.TokenBlacklistRepository,
